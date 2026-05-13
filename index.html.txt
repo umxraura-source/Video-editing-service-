@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Editing Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+–black: #080808;
+–charcoal: #111114;
+–surface: #161619;
+–border: rgba(255,255,255,0.06);
+–gold: #C9A84C;
+–gold-light: #E8C97A;
+–gold-dim: rgba(201,168,76,0.15);
+–blue: #4FC3F7;
+–blue-dim: rgba(79,195,247,0.12);
+–white: #F5F3EE;
+–muted: rgba(245,243,238,0.45);
+–faint: rgba(245,243,238,0.12);
+}
+
+body {
+background: var(–black);
+color: var(–white);
+font-family: ‘DM Sans’, sans-serif;
+min-height: 100vh;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 40px 20px;
+}
+
+.poster {
+width: 860px;
+background: var(–charcoal);
+position: relative;
+overflow: hidden;
+border: 1px solid rgba(201,168,76,0.2);
+box-shadow:
+0 0 0 1px rgba(255,255,255,0.04),
+0 40px 120px rgba(0,0,0,0.8),
+0 0 80px rgba(201,168,76,0.04) inset;
+}
+
+/* Ambient glows */
+.poster::before {
+content: ‘’;
+position: absolute;
+top: -120px; left: 50%;
+transform: translateX(-50%);
+width: 500px; height: 300px;
+background: radial-gradient(ellipse, rgba(201,168,76,0.12) 0%, transparent 70%);
+pointer-events: none;
+z-index: 0;
+}
+.poster::after {
+content: ‘’;
+position: absolute;
+bottom: -80px; right: -80px;
+width: 400px; height: 400px;
+background: radial-gradient(ellipse, rgba(79,195,247,0.06) 0%, transparent 65%);
+pointer-events: none;
+z-index: 0;
+}
+
+/* Film strip top */
+.filmstrip {
+display: flex;
+height: 22px;
+background: #0a0a0a;
+border-bottom: 1px solid rgba(201,168,76,0.15);
+align-items: center;
+gap: 0;
+overflow: hidden;
+position: relative;
+z-index: 1;
+}
+.filmstrip-hole {
+width: 14px; height: 11px;
+background: var(–charcoal);
+border: 1px solid rgba(255,255,255,0.07);
+border-radius: 2px;
+flex-shrink: 0;
+margin: 0 7px;
+}
+.filmstrip-line {
+position: absolute;
+top: 50%; left: 0; right: 0;
+height: 1px;
+background: rgba(201,168,76,0.08);
+transform: translateY(-50%);
+}
+
+/* Header */
+.header {
+padding: 52px 60px 44px;
+position: relative;
+z-index: 1;
+border-bottom: 1px solid var(–border);
+}
+
+.eyebrow {
+display: flex;
+align-items: center;
+gap: 12px;
+margin-bottom: 18px;
+}
+.eyebrow-line {
+width: 28px; height: 1px;
+background: var(–gold);
+opacity: 0.7;
+}
+.eyebrow-text {
+font-family: ‘DM Sans’, sans-serif;
+font-size: 10px;
+font-weight: 500;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+color: var(–gold);
+opacity: 0.85;
+}
+
+.title {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 82px;
+letter-spacing: 0.06em;
+line-height: 0.92;
+background: linear-gradient(160deg, #fff 0%, #E8C97A 45%, #fff 80%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+margin-bottom: 16px;
+position: relative;
+}
+.title::after {
+content: ‘VIDEO EDITING SERVICES’;
+position: absolute;
+left: 2px; top: 2px;
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 82px;
+letter-spacing: 0.06em;
+line-height: 0.92;
+-webkit-text-fill-color: transparent;
+-webkit-text-stroke: 1px rgba(201,168,76,0.12);
+z-index: -1;
+}
+
+.subtitle {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 18px;
+font-weight: 300;
+font-style: italic;
+color: var(–muted);
+letter-spacing: 0.02em;
+}
+
+/* Divider rule */
+.rule {
+display: flex;
+align-items: center;
+gap: 16px;
+padding: 0 60px;
+margin: 36px 0 32px;
+position: relative;
+z-index: 1;
+}
+.rule-line { flex: 1; height: 1px; background: var(–border); }
+.rule-diamond {
+width: 6px; height: 6px;
+background: var(–gold);
+transform: rotate(45deg);
+opacity: 0.6;
+flex-shrink: 0;
+}
+
+/* Main grid */
+.grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 1px;
+background: var(–border);
+margin: 0 60px;
+border: 1px solid var(–border);
+position: relative;
+z-index: 1;
+}
+
+.cell {
+background: var(–charcoal);
+padding: 28px 30px 30px;
+position: relative;
+transition: background 0.3s;
+}
+.cell:hover { background: #171719; }
+
+.cell-accent {
+position: absolute;
+top: 0; left: 0; right: 0;
+height: 2px;
+}
+.cell-accent.gold { background: linear-gradient(90deg, var(–gold), transparent); }
+.cell-accent.blue { background: linear-gradient(90deg, var(–blue), transparent); }
+
+.cell-icon {
+width: 34px; height: 34px;
+border-radius: 8px;
+display: flex; align-items: center; justify-content: center;
+margin-bottom: 14px;
+font-size: 15px;
+flex-shrink: 0;
+}
+.cell-icon.gold-bg {
+background: var(–gold-dim);
+border: 1px solid rgba(201,168,76,0.2);
+color: var(–gold-light);
+}
+.cell-icon.blue-bg {
+background: var(–blue-dim);
+border: 1px solid rgba(79,195,247,0.18);
+color: var(–blue);
+}
+
+.cell-title {
+font-size: 9.5px;
+font-weight: 500;
+letter-spacing: 0.28em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 14px;
+opacity: 0.9;
+}
+.cell-title.blue-label { color: var(–blue); }
+
+.item-list { list-style: none; }
+.item-list li {
+display: flex;
+align-items: flex-start;
+gap: 10px;
+font-size: 13px;
+font-weight: 300;
+color: rgba(245,243,238,0.72);
+line-height: 1.5;
+padding: 4px 0;
+border-bottom: 1px solid rgba(255,255,255,0.035);
+}
+.item-list li:last-child { border-bottom: none; }
+
+.bullet {
+width: 4px; height: 4px;
+border-radius: 50%;
+margin-top: 7px;
+flex-shrink: 0;
+}
+.bullet.gold { background: var(–gold); opacity: 0.7; }
+.bullet.blue { background: var(–blue); opacity: 0.7; }
+
+/* Full-width why cell */
+.cell-wide {
+grid-column: 1 / -1;
+background: var(–charcoal);
+padding: 28px 30px 30px;
+position: relative;
+border-top: 1px solid var(–border);
+}
+.cell-wide:hover { background: #171719; }
+.cell-wide-accent {
+position: absolute;
+top: 0; left: 0; right: 0;
+height: 2px;
+background: linear-gradient(90deg, transparent, var(–gold), transparent);
+}
+.why-grid {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 18px;
+margin-top: 4px;
+}
+.why-item {
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+gap: 7px;
+}
+.why-num {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 28px;
+color: var(–gold);
+opacity: 0.35;
+line-height: 1;
+}
+.why-text {
+font-size: 12.5px;
+font-weight: 300;
+color: rgba(245,243,238,0.7);
+line-height: 1.45;
+}
+
+/* Footer */
+.footer {
+padding: 36px 60px 44px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+position: relative;
+z-index: 1;
+border-top: 1px solid var(–border);
+margin-top: 1px;
+}
+.footer::before {
+content: ‘’;
+position: absolute;
+top: 0; left: 60px; right: 60px;
+height: 1px;
+background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);
+}
+
+.footer-tagline {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 22px;
+font-style: italic;
+font-weight: 300;
+letter-spacing: 0.015em;
+color: var(–white);
+opacity: 0.85;
+}
+
+.footer-badge {
+display: flex;
+align-items: center;
+gap: 10px;
+background: var(–gold-dim);
+border: 1px solid rgba(201,168,76,0.25);
+border-radius: 100px;
+padding: 8px 18px;
+}
+.badge-dot {
+width: 6px; height: 6px;
+border-radius: 50%;
+background: var(–gold);
+box-shadow: 0 0 8px var(–gold);
+animation: pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse {
+0%, 100% { opacity: 1; box-shadow: 0 0 8px var(–gold); }
+50% { opacity: 0.4; box-shadow: 0 0 3px var(–gold); }
+}
+.badge-text {
+font-size: 10px;
+font-weight: 500;
+letter-spacing: 0.22em;
+text-transform: uppercase;
+color: var(–gold);
+}
+
+/* Bottom filmstrip */
+.filmstrip-bottom {
+display: flex;
+height: 18px;
+background: #0a0a0a;
+border-top: 1px solid rgba(201,168,76,0.12);
+align-items: center;
+overflow: hidden;
+position: relative;
+z-index: 1;
+}
+
+/* SVG icons */
+svg { display: block; }
+
+/* QR code block */
+.qr-block {
+display: flex;
+align-items: center;
+gap: 18px;
+padding: 20px 60px;
+border-top: 1px solid var(–border);
+position: relative;
+z-index: 1;
+background: rgba(0,0,0,0.2);
+}
+.qr-block::before {
+content: ‘’;
+position: absolute;
+top: 0; left: 60px; right: 60px;
+height: 1px;
+background: linear-gradient(90deg, transparent, rgba(201,168,76,0.2), transparent);
+}
+.qr-wrap {
+padding: 8px;
+background: #fff;
+border-radius: 8px;
+border: 2px solid rgba(201,168,76,0.4);
+box-shadow: 0 0 18px rgba(201,168,76,0.15);
+flex-shrink: 0;
+}
+.qr-info {
+display: flex;
+flex-direction: column;
+gap: 4px;
+}
+.qr-label {
+font-size: 9px;
+font-weight: 500;
+letter-spacing: 0.28em;
+text-transform: uppercase;
+color: var(–gold);
+opacity: 0.7;
+}
+.qr-domain {
+font-family: ‘DM Sans’, sans-serif;
+font-size: 15px;
+font-weight: 400;
+letter-spacing: 0.08em;
+color: var(–white);
+opacity: 0.9;
+}
+.qr-sub {
+font-size: 11px;
+font-weight: 300;
+color: rgba(245,243,238,0.4);
+letter-spacing: 0.05em;
+margin-top: 2px;
+}
+
+/* ── Signature block ── */
+.sig-block {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 22px 60px 26px;
+border-top: 1px solid var(–border);
+position: relative;
+z-index: 1;
+background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(201,168,76,0.03) 100%);
+}
+
+/* left: SVG hand-drawn underline + name */
+.sig-left {
+display: flex;
+flex-direction: column;
+gap: 2px;
+}
+
+.sig-label {
+font-size: 9px;
+font-weight: 500;
+letter-spacing: 0.28em;
+text-transform: uppercase;
+color: var(–gold);
+opacity: 0.55;
+margin-bottom: 2px;
+}
+
+.sig-name {
+font-family: ‘Dancing Script’, cursive;
+font-size: 52px;
+font-weight: 700;
+line-height: 1;
+background: linear-gradient(135deg, #fff 10%, #E8C97A 55%, #C9A84C 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+filter: drop-shadow(0 0 18px rgba(201,168,76,0.35));
+letter-spacing: 0.01em;
+position: relative;
+}
+
+.sig-underline {
+margin-top: -4px;
+}
+
+/* right: credit pill */
+.sig-right {
+display: flex;
+flex-direction: column;
+align-items: flex-end;
+gap: 6px;
+}
+
+.credit-line {
+font-family: ‘DM Sans’, sans-serif;
+font-size: 10px;
+font-weight: 300;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+color: rgba(245,243,238,0.35);
+}
+
+.credit-name {
+font-family: ‘DM Sans’, sans-serif;
+font-size: 11px;
+font-weight: 500;
+letter-spacing: 0.22em;
+text-transform: uppercase;
+color: var(–gold);
+opacity: 0.8;
+}
+
+.domain-link {
+font-family: ‘DM Sans’, sans-serif;
+font-size: 10.5px;
+font-weight: 400;
+letter-spacing: 0.18em;
+text-transform: lowercase;
+color: var(–gold);
+text-decoration: none;
+opacity: 0.75;
+transition: opacity 0.2s;
+display: flex;
+align-items: center;
+gap: 6px;
+}
+.domain-link:hover { opacity: 1; }
+.domain-link .domain-dot {
+width: 3px; height: 3px;
+border-radius: 50%;
+background: var(–gold);
+opacity: 0.6;
+flex-shrink: 0;
+}
+.domain-link-footer {
+font-family: ‘DM Sans’, sans-serif;
+font-size: 11px;
+font-weight: 400;
+letter-spacing: 0.15em;
+color: rgba(201,168,76,0.65);
+text-decoration: none;
+display: flex;
+align-items: center;
+gap: 7px;
+transition: color 0.2s;
+}
+.domain-link-footer:hover { color: var(–gold); }
+.domain-link-footer svg { opacity: 0.5; }
+
+```
+width: 1px;
+height: 48px;
+background: linear-gradient(180deg, transparent, rgba(201,168,76,0.3), transparent);
+margin: 0 32px;
+```
+
+}
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+</head>
+<body>
+<div class="poster">
+
+  <!-- Top film strip -->
+
+  <div class="filmstrip">
+    <div class="filmstrip-line"></div>
+    <div class="filmstrip-hole"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-hole"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-hole"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-hole"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-hole"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-hole"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-hole"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-hole"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-hole"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-hole"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-hole"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-hole"></div><div class="filmstrip-hole"></div>
+  </div>
+
+  <!-- Header -->
+
+  <div class="header">
+    <div class="eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Freelance · Premium · Cinematic</span>
+      <div class="eyebrow-line"></div>
+    </div>
+    <div class="title">VIDEO EDITING<br>SERVICES</div>
+    <div class="subtitle">Professional Content Editing for Brands &amp; Creators</div>
+  </div>
+
+  <!-- Ornamental rule -->
+
+  <div class="rule">
+    <div class="rule-line"></div>
+    <div class="rule-diamond"></div>
+    <div class="rule-line"></div>
+  </div>
+
+  <!-- Content grid -->
+
+  <div class="grid">
+
+```
+<!-- Editing Services -->
+<div class="cell">
+  <div class="cell-accent gold"></div>
+  <div class="cell-icon gold-bg">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <rect x="1" y="3" width="14" height="10" rx="1.5" stroke="currentColor" stroke-width="1.1"/>
+      <path d="M6 6l4 2-4 2V6z" fill="currentColor"/>
+      <line x1="1" y1="6" x2="0" y2="6" stroke="currentColor" stroke-width="1.1"/>
+      <line x1="16" y1="6" x2="15" y2="6" stroke="currentColor" stroke-width="1.1"/>
+    </svg>
+  </div>
+  <div class="cell-title">Editing Services</div>
+  <ul class="item-list">
+    <li><div class="bullet gold"></div>Short-form content — Reels, TikTok, Shorts</li>
+    <li><div class="bullet gold"></div>Long-form videos — YouTube, business content</li>
+    <li><div class="bullet gold"></div>Cinematic edits</li>
+    <li><div class="bullet gold"></div>Motion graphics &amp; transitions</li>
+    <li><div class="bullet gold"></div>Color grading &amp; sound design</li>
+  </ul>
+</div>
+
+<!-- Turnaround Time -->
+<div class="cell">
+  <div class="cell-accent blue"></div>
+  <div class="cell-icon blue-bg">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.1"/>
+      <path d="M8 4.5V8l2.5 2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="cell-title blue-label">Turnaround Time</div>
+  <ul class="item-list">
+    <li><div class="bullet blue"></div>30–60 sec videos: 3–5 hours</li>
+    <li><div class="bullet blue"></div>1–5 min videos: 5–9 hours</li>
+    <li><div class="bullet blue"></div>Fast delivery available on request</li>
+  </ul>
+</div>
+
+<!-- Tools & Software -->
+<div class="cell">
+  <div class="cell-accent gold"></div>
+  <div class="cell-icon gold-bg">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <rect x="2" y="2" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.1"/>
+      <rect x="8.5" y="2" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.1"/>
+      <rect x="2" y="8.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.1"/>
+      <rect x="8.5" y="8.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.1"/>
+    </svg>
+  </div>
+  <div class="cell-title">Tools &amp; Software</div>
+  <ul class="item-list">
+    <li><div class="bullet gold"></div>Adobe Premiere Pro</li>
+    <li><div class="bullet gold"></div>After Effects</li>
+    <li><div class="bullet gold"></div>CapCut — advanced editing</li>
+    <li><div class="bullet gold"></div>AI tools for enhancement</li>
+  </ul>
+</div>
+
+<!-- Payment Methods -->
+<div class="cell">
+  <div class="cell-accent blue"></div>
+  <div class="cell-icon blue-bg">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <rect x="1.5" y="4" width="13" height="9" rx="1.5" stroke="currentColor" stroke-width="1.1"/>
+      <line x1="1.5" y1="7" x2="14.5" y2="7" stroke="currentColor" stroke-width="1.1"/>
+      <rect x="4" y="9.5" width="4" height="1.5" rx="0.5" fill="currentColor" opacity="0.6"/>
+    </svg>
+  </div>
+  <div class="cell-title blue-label">Payment Methods</div>
+  <ul class="item-list">
+    <li><div class="bullet blue"></div>Crypto — USDT, BTC, ETH</li>
+    <li><div class="bullet blue"></div>Secure &amp; flexible payments</li>
+  </ul>
+</div>
+
+<!-- Why Choose Me — full width -->
+<div class="cell-wide">
+  <div class="cell-wide-accent"></div>
+  <div style="display:flex; align-items:center; gap:12px; margin-bottom:20px;">
+    <div class="cell-icon gold-bg" style="margin-bottom:0;">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M8 1.5l1.8 3.6 4 .58-2.9 2.83.68 3.99L8 10.35l-3.58 2.15.68-4L2.2 5.68l4-.58L8 1.5z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <span class="cell-title" style="margin-bottom:0;">Why Choose Me</span>
+  </div>
+  <div class="why-grid">
+    <div class="why-item">
+      <div class="why-num">01</div>
+      <div class="why-text">Fast &amp; reliable delivery on every project</div>
+    </div>
+    <div class="why-item">
+      <div class="why-num">02</div>
+      <div class="why-text">High-quality cinematic edits that stand out</div>
+    </div>
+    <div class="why-item">
+      <div class="why-num">03</div>
+      <div class="why-text">Meticulous attention to every detail</div>
+    </div>
+    <div class="why-item">
+      <div class="why-num">04</div>
+      <div class="why-text">Client-focused revisions until you're satisfied</div>
+    </div>
+  </div>
+</div>
+```
+
+  </div><!-- /grid -->
+
+  <!-- Footer -->
+
+  <div class="footer">
+    <div>
+      <div class="footer-tagline">"Let's bring your vision to life."</div>
+      <a href="https://editwithumar.com" target="_blank" class="domain-link-footer" style="margin-top:10px;">
+        <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+          <circle cx="5.5" cy="5.5" r="4.5" stroke="#C9A84C" stroke-width="0.9"/>
+          <path d="M5.5 1C5.5 1 4 3 4 5.5s1.5 4.5 1.5 4.5M5.5 1C5.5 1 7 3 7 5.5S5.5 10 5.5 10M1 5.5h9" stroke="#C9A84C" stroke-width="0.8"/>
+        </svg>
+        editwithumar.com
+      </a>
+    </div>
+    <div class="footer-badge">
+      <div class="badge-dot"></div>
+      <span class="badge-text">Available Now</span>
+    </div>
+  </div>
+
+  <!-- QR Code block -->
+
+  <div class="qr-block">
+    <div class="qr-wrap">
+      <div id="qrcode"></div>
+    </div>
+    <div class="qr-info">
+      <div class="qr-label">Scan to Visit</div>
+      <div class="qr-domain">editwithumar.com</div>
+      <div class="qr-sub">Point your camera to open the portfolio</div>
+    </div>
+  </div>
+
+  <!-- Signature block -->
+
+  <div class="sig-block">
+    <div class="sig-left">
+      <div class="sig-label">Editor &amp; Creator</div>
+      <div class="sig-name">Umar</div>
+      <!-- SVG hand-drawn underline -->
+      <svg class="sig-underline" width="148" height="14" viewBox="0 0 148 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 9 C18 4, 40 13, 62 8 C84 3, 106 12, 128 7 C138 4.5, 143 6, 146 8"
+              stroke="url(#uline-grad)" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.7"/>
+        <path d="M8 11.5 C30 9, 60 13.5, 90 11 C110 9, 130 12, 144 10.5"
+              stroke="url(#uline-grad)" stroke-width="0.7" stroke-linecap="round" fill="none" opacity="0.3"/>
+        <defs>
+          <linearGradient id="uline-grad" x1="0" y1="0" x2="148" y2="0">
+            <stop offset="0%" stop-color="#C9A84C" stop-opacity="0"/>
+            <stop offset="30%" stop-color="#E8C97A"/>
+            <stop offset="100%" stop-color="#C9A84C" stop-opacity="0.3"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+```
+<div class="sig-divider"></div>
+
+<div class="sig-right">
+  <div class="credit-line">Crafted by</div>
+  <div class="credit-name">Umar · Video Editor</div>
+  <a href="https://editwithumar.com" target="_blank" class="domain-link" style="margin-top:4px;">
+    <div class="domain-dot"></div>
+    editwithumar.com
+  </a>
+  <!-- tiny monogram seal -->
+  <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-top:4px; opacity:0.5;">
+    <circle cx="18" cy="18" r="17" stroke="#C9A84C" stroke-width="0.8" stroke-dasharray="2 2"/>
+    <circle cx="18" cy="18" r="13" stroke="#C9A84C" stroke-width="0.4" opacity="0.5"/>
+    <text x="18" y="23" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="13" fill="#E8C97A" letter-spacing="0.5">U</text>
+  </svg>
+</div>
+```
+
+  </div>
+
+  <!-- Bottom film strip -->
+
+  <div class="filmstrip-bottom">
+    <div class="filmstrip-line"></div>
+    <div class="filmstrip-hole"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-hole"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-hole"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-hole"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-hole"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-hole"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-hole"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-hole"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-hole"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-hole"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-hole"></div>
+  </div>
+
+</div>
+
+<script>
+  new QRCode(document.getElementById("qrcode"), {
+    text: "https://editwithumar.com",
+    width: 90,
+    height: 90,
+    colorDark: "#111114",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.H
+  });
+</script>
+
+</body>
+</html>
